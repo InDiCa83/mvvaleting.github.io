@@ -142,11 +142,9 @@
   /* Logo stroke animation */
   .mv .st{transform-box:fill-box;opacity:0;animation:strokeIn .7s var(--ease) forwards}
   .mv .st:nth-child(1){animation-delay:.6s}
-  .mv .st:nth-child(2){animation-delay:.72s}
-  .mv .st:nth-child(3){animation-delay:.84s}
-  .mv .st:nth-child(4){animation-delay:.96s}
-  .mv .st:nth-child(5){animation-delay:1.15s}
-  @keyframes strokeIn{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+  .mv .st:nth-child(2){animation-name:vIn;animation-delay:.95s}
+  @keyframes strokeIn{from{opacity:0;transform:translateX(-12%)}to{opacity:1;transform:none}}
+  @keyframes vIn{from{opacity:0;transform:translate(20%,-20%)}to{opacity:1;transform:none}}
   .mv.static .st{opacity:1;animation:none}
 
   .scroll-cue{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
@@ -353,14 +351,11 @@
 <!-- ============ MV LOGO (recreated as SVG) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="mv-logo" viewBox="0 0 640 200">
-      <!-- White "M" strokes; the last one doubles as the left side of the V -->
-      <polygon class="st" fill="#fff" points="0,200 62,200 112,0 50,0"/>
-      <polygon class="st" fill="#fff" points="50,0 112,0 228,200 166,200"/>
-      <polygon class="st" fill="#fff" points="166,200 228,200 330,0 268,0"/>
-      <polygon class="st" fill="#fff" points="268,0 330,0 446,200 384,200"/>
-      <!-- Blue right stroke of the "V" -->
-      <polygon class="st" fill="#2752d1" points="384,200 446,200 584,0 522,0"/>
+    <symbol id="mv-logo" viewBox="10 364 1232 396">
+      <!-- "M" (traced from original logo) -->
+      <polygon class="st" fill="#fff" points="12,756 173,370 305,370 416,573 662,370 808,370 655,757 538,757 624,528 360,747 233,521 140,756"/>
+      <!-- "V" -->
+      <polygon class="st" fill="#2752d1" points="735,640 805,458 857,630 1098,366 1240,366 876,758 775,758"/>
     </symbol>
   </defs>
 </svg>
@@ -369,7 +364,7 @@
 <header id="top">
   <div class="container nav">
     <a href="#top" class="brand" aria-label="MV Valeting home">
-      <svg class="mv static" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+      <svg class="mv static" viewBox="0 0 1232 396"><use href="#mv-logo" width="1232" height="396"/></svg>
       <span>VALETING</span>
     </a>
     <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -414,7 +409,7 @@
     </div>
 
     <div class="logo-card" aria-label="MV Valeting logo">
-      <svg class="mv" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+      <svg class="mv" viewBox="0 0 1232 396"><use href="#mv-logo" width="1232" height="396"/></svg>
       <div class="wordmark">VALETING</div>
       <div class="book-tag">BOOK NOW</div>
       <div class="card-email">valetingmv@gmail.com</div>
@@ -549,7 +544,7 @@
         <div class="lc-stamps" id="stamps"></div>
         <div class="lc-bottom">
           <div class="shards"><div class="shard s1"></div><div class="shard s2"></div></div>
-          <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>07572######</span>
+          <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>07572955665</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>MVVALETING</span>
           <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg>MVVALETING</span>
         </div>
@@ -568,9 +563,9 @@
       <h2>Book your <span class="blue">appointment</span></h2>
       <p class="lead">Tell us about your car and when suits you. We'll get back to you to confirm your booking.</p>
       <div class="contact-list">
-        <a class="contact-item" href="tel:07572######">
+        <a class="contact-item" href="tel:07572955665">
           <div class="ci"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div>
-          <div><small>Call or text</small><strong>07572 ######</strong></div>
+          <div><small>Call or text</small><strong>07572 955665</strong></div>
         </a>
         <a class="contact-item" href="mailto:valetingmv@gmail.com">
           <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
@@ -640,11 +635,11 @@
   <div class="container">
     <div class="foot">
       <div class="foot-brand">
-        <svg class="mv static" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+        <svg class="mv static" viewBox="0 0 1232 396"><use href="#mv-logo" width="1232" height="396"/></svg>
         <div class="wordmark" style="font-size:.72rem">VALETING</div>
       </div>
       <div class="socials">
-        <a href="tel:07572######" aria-label="Call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+        <a href="tel:07572955665" aria-label="Call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
         <a href="mailto:valetingmv@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
         <a href="https://www.instagram.com/mvvaleting" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
         <a href="https://www.tiktok.com/@mvvaleting" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></a>
