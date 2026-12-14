@@ -141,10 +141,13 @@
 
   /* Logo stroke animation */
   .mv .st{transform-box:fill-box;opacity:0;animation:strokeIn .7s var(--ease) forwards}
-  .mv .st:nth-child(1){animation-delay:.6s}
-  .mv .st:nth-child(2){animation-name:vIn;animation-delay:.95s}
-  @keyframes strokeIn{from{opacity:0;transform:translateX(-12%)}to{opacity:1;transform:none}}
-  @keyframes vIn{from{opacity:0;transform:translate(20%,-20%)}to{opacity:1;transform:none}}
+  .mv .st:nth-child(1){animation-delay:1.3s;animation-duration:.8s}
+  .mv .st:nth-child(2){animation-name:vIn;animation-delay:1.9s;animation-duration:.7s;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}
+  @keyframes strokeIn{from{opacity:0;transform:translateX(-45%)}to{opacity:1;transform:none}}
+  @keyframes vIn{from{opacity:0;transform:translate(60%,-120%) rotate(12deg)}to{opacity:1;transform:none}}
+  .logo-card.replay .mv .st:nth-child(1){animation-delay:0s}
+  .logo-card.replay .mv .st:nth-child(2){animation-delay:.55s}
+  .logo-card{cursor:pointer}
   .mv.static .st{opacity:1;animation:none}
 
   .scroll-cue{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
@@ -409,7 +412,10 @@
     </div>
 
     <div class="logo-card" aria-label="MV Valeting logo">
-      <svg class="mv" viewBox="0 0 1232 396"><use href="#mv-logo" width="1232" height="396"/></svg>
+      <svg class="mv" viewBox="10 364 1232 396" style="overflow:visible">
+        <polygon class="st" fill="#fff" points="12,756 173,370 305,370 416,573 662,370 808,370 655,757 538,757 624,528 360,747 233,521 140,756"/>
+        <polygon class="st" fill="#2752d1" points="735,640 805,458 857,630 1098,366 1240,366 876,758 775,758"/>
+      </svg>
       <div class="wordmark">VALETING</div>
       <div class="book-tag">BOOK NOW</div>
       <div class="card-email">valetingmv@gmail.com</div>
@@ -835,6 +841,18 @@ stepsIO.observe(document.getElementById("steps"));
 // Animate the first stamp when the loyalty card comes into view (like the real card)
 const cardIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>stampsEl.children[0].classList.add("on"),500);cardIO.disconnect()}}),{threshold:.5});
 cardIO.observe(stampsEl);
+
+// Replay the logo animation on hover / tap of the hero card
+const heroCard=document.querySelector(".logo-card"), heroLogo=heroCard.querySelector(".mv");
+let replaying=false;
+function replayLogo(){
+  if(replaying) return; replaying=true;
+  heroCard.classList.add("replay");
+  heroLogo.querySelectorAll(".st").forEach(el=>{el.style.animation="none";void el.getBoundingClientRect();el.style.animation=""});
+  setTimeout(()=>replaying=false,1400);
+}
+heroCard.addEventListener("mouseenter",replayLogo);
+heroCard.addEventListener("click",replayLogo);
 
 renderPrices(false);
 document.getElementById("year").textContent=new Date().getFullYear();
