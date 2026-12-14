@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MV Valeting | Mobile Car Valeting On Your Driveway</title>
+<meta name="description" content="MV Valeting - mobile car valeting brought to your driveway. Interior refreshes, full valets, smell removal and more. Book now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#15171b;
+    --bg-2:#1c1f24;
+    --bg-3:#23272e;
+    --blue:#2752d1;
+    --blue-bright:#3a6bff;
+    --blue-deep:#13308f;
+    --white:#ffffff;
+    --muted:#a9afbb;
+    --line:rgba(255,255,255,.08);
+    --radius:14px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  .container{width:min(1160px,92%);margin-inline:auto}
+
+  /* ---------- Shared type ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.7rem;
+    font-weight:600;font-size:.78rem;letter-spacing:.35em;text-transform:uppercase;color:var(--blue-bright);
+  }
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--blue-bright)}
+  h1,h2,h3{font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:.6rem 0 1rem}
+  .lead{color:var(--muted);max-width:560px;font-size:1.02rem}
+  .blue{color:var(--blue-bright)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    --b:var(--blue);
+    position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;
+    padding:1rem 1.7rem;border-radius:6px;border:2px solid var(--b);
+    background:var(--b);color:#fff;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem;
+    cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s;
+    font-family:inherit;
+  }
+  .btn::after{
+    content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-20deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+    transition:transform .7s var(--ease);
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(39,82,209,.7)}
+  .btn:hover::after{transform:translateX(120%) skewX(-20deg)}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.25)}
+  .btn.ghost:hover{border-color:#fff;box-shadow:none}
+  .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+  .btn:hover svg{transform:translateX(4px)}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .4s,backdrop-filter .4s,padding .4s;
+    padding:1.3rem 0;
+  }
+  header.scrolled{background:rgba(21,23,27,.85);backdrop-filter:blur(14px);padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:.8rem}
+  .brand svg{height:30px;width:auto}
+  .brand span{font-weight:600;letter-spacing:.38em;font-size:.72rem}
+  .nav-links{display:flex;gap:2.2rem;align-items:center}
+  .nav-links a:not(.btn){font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;position:relative;color:#d9dce2}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:100%;height:2px;background:var(--blue-bright);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  .nav-links a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-links .btn{padding:.7rem 1.2rem;font-size:.78rem}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:24px;position:relative}
+  .burger span{position:absolute;left:0;width:100%;height:3px;background:#fff;border-radius:2px;transition:.35s var(--ease)}
+  .burger span:nth-child(1){top:0}.burger span:nth-child(2){top:10px}.burger span:nth-child(3){top:20px}
+  .burger.open span:nth-child(1){top:10px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:10px;transform:rotate(-45deg)}
+
+  /* ---------- Angular blue shards (from the loyalty card) ---------- */
+  .shards{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .shard{position:absolute;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);opacity:.9}
+  .shard.s1{width:60%;height:140%;right:-18%;top:-20%;clip-path:polygon(40% 0,100% 0,100% 100%,0 100%);animation:drift 14s ease-in-out infinite alternate}
+  .shard.s2{width:40%;height:120%;right:8%;top:-10%;clip-path:polygon(55% 0,75% 0,30% 100%,10% 100%);background:linear-gradient(160deg,#3a6bff,#1b3aa8);opacity:.55;animation:drift 10s ease-in-out infinite alternate-reverse}
+  .shard.s3{width:30%;height:100%;right:30%;top:0;clip-path:polygon(70% 0,78% 0,38% 100%,30% 100%);background:#fff;opacity:.06;animation:drift 12s ease-in-out infinite alternate}
+  .shard.s4{width:50%;height:120%;right:-5%;top:-10%;clip-path:polygon(80% 0,100% 0,100% 30%,20% 100%,0 100%);background:linear-gradient(200deg,#0e246e,transparent);opacity:.8}
+  @keyframes drift{from{transform:translateX(0) skewX(0)}to{transform:translateX(-3%) skewX(-3deg)}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:8rem 0 5rem;overflow:hidden;
+    background:radial-gradient(ellipse at 20% 30%,#22262e 0%,var(--bg) 60%)}
+  .hero .container{position:relative;z-index:2}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,5rem);margin:1.1rem 0 1.4rem}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line > span{display:block;transform:translateY(110%);animation:rise .9s var(--ease) forwards}
+  .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero .lead{opacity:0;animation:fadeUp .9s .45s var(--ease) forwards}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;opacity:0;animation:fadeUp .9s .6s var(--ease) forwards}
+  .hero .eyebrow{opacity:0;animation:fadeUp .8s .05s var(--ease) forwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3rem;opacity:0;animation:fadeUp .9s .75s var(--ease) forwards}
+  .hero-stats div strong{display:block;font-size:1.6rem;font-weight:900;font-style:italic}
+  .hero-stats div span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em}
+
+  /* Hero logo panel - mirrors the business card */
+  .logo-card{
+    position:relative;aspect-ratio:1.6/1;border-radius:18px;
+    background:radial-gradient(ellipse at 30% 30%,#3a3f48 0%,#25292f 45%,#1a1d22 100%);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+    transform:perspective(1200px) rotateY(-14deg) rotateX(6deg);
+    animation:cardIn 1.2s .2s var(--ease) both, float 6s 1.4s ease-in-out infinite;
+    overflow:hidden;
+  }
+  .logo-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 5s 1.6s ease-in-out infinite}
+  @keyframes sheen{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  @keyframes cardIn{from{opacity:0;transform:perspective(1200px) rotateY(-40deg) rotateX(10deg) translateY(40px)}}
+  @keyframes float{0%,100%{transform:perspective(1200px) rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:perspective(1200px) rotateY(-10deg) rotateX(4deg) translateY(-12px)}}
+  .logo-card .mv{width:62%}
+  .wordmark{display:flex;align-items:center;gap:.9rem;font-weight:500;letter-spacing:.55em;font-size:clamp(.7rem,1.4vw,.95rem);padding-left:.55em}
+  .wordmark::before,.wordmark::after{content:"";width:34px;height:2px;background:var(--blue)}
+  .book-tag{background:var(--blue);font-weight:800;padding:.25rem .8rem;font-size:clamp(.75rem,1.4vw,1rem);letter-spacing:.04em}
+  .card-email{font-size:clamp(.65rem,1.1vw,.82rem);color:#e7e9ee}
+
+  /* Logo stroke animation */
+  .mv .st{transform-box:fill-box;opacity:0;animation:strokeIn .7s var(--ease) forwards}
+  .mv .st:nth-child(1){animation-delay:.6s}
+  .mv .st:nth-child(2){animation-delay:.72s}
+  .mv .st:nth-child(3){animation-delay:.84s}
+  .mv .st:nth-child(4){animation-delay:.96s}
+  .mv .st:nth-child(5){animation-delay:1.15s}
+  @keyframes strokeIn{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+  .mv.static .st{opacity:1;animation:none}
+
+  .scroll-cue{position:absolute;left:50%;bottom:2rem;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+  .scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{background:var(--blue);overflow:hidden;padding:1rem 0;transform:skewY(-1.5deg);margin-top:-1.5rem;position:relative;z-index:5}
+  .marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:marquee 28s linear infinite;width:max-content}
+  .marquee span{font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.15rem;display:flex;align-items:center;gap:3rem}
+  .marquee span::after{content:"";width:10px;height:10px;background:#fff;transform:rotate(45deg)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{position:relative;padding:7rem 0}
+  .section-head{margin-bottom:3.5rem}
+  .section-head.center{text-align:center}
+  .section-head.center .lead{margin-inline:auto}
+
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .service{
+    position:relative;padding:2.2rem 2rem;border-radius:var(--radius);background:var(--bg-2);border:1px solid var(--line);overflow:hidden;
+    transition:transform .45s var(--ease),border-color .45s,background .45s;
+  }
+  .service::before{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;background:var(--blue);filter:blur(80px);opacity:0;transition:opacity .5s}
+  .service:hover{transform:translateY(-8px);border-color:rgba(58,107,255,.5)}
+  .service:hover::before{opacity:.35}
+  .service .icon{width:58px;height:58px;border-radius:12px;background:rgba(39,82,209,.15);display:grid;place-items:center;margin-bottom:1.5rem;transition:background .4s,transform .4s var(--ease)}
+  .service:hover .icon{background:var(--blue);transform:rotate(-6deg) scale(1.05)}
+  .service .icon svg{width:28px;height:28px;stroke:#fff}
+  .service h3{font-size:1.25rem;margin-bottom:.6rem}
+  .service p{color:var(--muted);font-size:.93rem;position:relative}
+  .service .num{position:absolute;top:1.4rem;right:1.6rem;font-weight:900;font-style:italic;font-size:2.6rem;color:rgba(255,255,255,.05)}
+
+  /* How it works */
+  .how{background:var(--bg-2);overflow:hidden}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;position:relative}
+  .steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--blue),rgba(39,82,209,.1));transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease)}
+  .steps.in::before{transform:scaleX(1)}
+  .step{text-align:center;position:relative}
+  .step .dot{width:68px;height:68px;margin:0 auto 1.3rem;border-radius:50%;background:var(--bg);border:2px solid var(--blue);display:grid;place-items:center;font-weight:900;font-style:italic;font-size:1.4rem;position:relative;z-index:1}
+  .step h3{font-size:1.05rem;margin-bottom:.4rem}
+  .step p{color:var(--muted);font-size:.9rem}
+
+  /* Pricing */
+  .price-tabs{display:inline-flex;background:var(--bg-2);border:1px solid var(--line);border-radius:50px;padding:5px;margin-bottom:2.5rem;position:relative}
+  .price-tabs button{position:relative;z-index:1;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;padding:.7rem 1.4rem;cursor:pointer;transition:color .3s}
+  .price-tabs button.active{color:#fff}
+  .price-tabs .pill{position:absolute;top:5px;bottom:5px;border-radius:50px;background:var(--blue);transition:left .45s var(--ease),width .45s var(--ease)}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .price-card{
+    position:relative;padding:2.3rem 2rem 2rem;border-radius:var(--radius);background:var(--bg-2);border:1px solid var(--line);
+    display:flex;flex-direction:column;transition:transform .45s var(--ease),border-color .45s;
+  }
+  .price-card:hover{transform:translateY(-6px);border-color:rgba(58,107,255,.45)}
+  .price-card.featured{background:linear-gradient(160deg,#2752d1 0%,#16348f 100%);border-color:transparent}
+  .price-card.featured .muted,.price-card.featured li{color:#dfe6ff}
+  .badge{position:absolute;top:-12px;left:2rem;background:#fff;color:var(--blue-deep);font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .8rem;border-radius:4px}
+  .price-card h3{font-size:1.4rem}
+  .price-card .muted{color:var(--muted);font-size:.88rem;margin:.4rem 0 1.4rem}
+  .price{display:flex;align-items:baseline;gap:.4rem;margin-bottom:1.4rem}
+  .price small{font-size:.8rem;color:inherit;opacity:.7;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+  .price strong{font-size:2.8rem;font-weight:900;font-style:italic;line-height:1}
+  .price-card ul{list-style:none;display:grid;gap:.65rem;margin-bottom:2rem;flex:1}
+  .price-card li{display:flex;gap:.7rem;font-size:.9rem;color:#cfd3db}
+  .price-card li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+  .price-card.featured li::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232752d1' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
+  .price-card .btn{justify-content:center}
+  .price-card.featured .btn{background:#fff;color:var(--blue-deep);border-color:#fff}
+  .price-swap{animation:swap .5s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(14px)}}
+  .addons{margin-top:2.5rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);padding:1.8rem 2rem}
+  .addons h3{font-size:1.1rem;margin-bottom:1rem}
+  .addon-list{display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem 3rem}
+  .addon-row{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .addon-row span:last-child{font-weight:800;font-style:italic;color:var(--blue-bright);white-space:nowrap}
+  .price-note{margin-top:1.4rem;color:var(--muted);font-size:.82rem;text-align:center}
+
+  /* Loyalty */
+  .loyalty-wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center}
+  .loyalty-card{position:relative;border-radius:16px;overflow:hidden;background:#1b1d22;box-shadow:0 30px 70px -25px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-rows:auto auto auto}
+  .lc-top{position:relative;padding:1.2rem 1.4rem 1rem;overflow:hidden}
+  .lc-top .shards .shard.s1{width:100%;right:-30%}
+  .lc-top > *:not(.shards){position:relative;z-index:1}
+  .lc-title{font-weight:900;font-style:italic;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1}
+  .lc-sub{font-weight:800;font-style:italic;font-size:clamp(.55rem,1vw,.72rem);text-transform:uppercase;letter-spacing:.02em}
+  .lc-rows{display:flex;gap:1.2rem;margin-top:.5rem;font-size:clamp(.48rem,.9vw,.62rem);font-weight:700;font-style:italic;text-transform:uppercase;line-height:1.35}
+  .lc-rows b{display:block;font-weight:900}
+  .lc-stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem 1.6rem;padding:1.3rem 2.4rem;align-content:center}
+  .stamp{aspect-ratio:1;border:0;border-radius:50%;background:#f3f4f6;position:relative;cursor:pointer;transition:transform .25s var(--ease)}
+  .stamp:hover{transform:scale(1.06)}
+  .stamp svg{position:absolute;inset:18%;stroke:#1d2a8a;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+  .stamp.on svg{animation:tick .45s var(--ease) forwards}
+  .stamp.on{animation:stampPop .4s var(--ease)}
+  @keyframes tick{to{stroke-dashoffset:0}}
+  @keyframes stampPop{50%{transform:scale(.85)}}
+  .lc-bottom{position:relative;overflow:hidden;padding:.6rem 1.4rem;display:flex;gap:1.4rem;flex-wrap:wrap;font-weight:800;font-size:clamp(.55rem,1vw,.72rem);letter-spacing:.04em}
+  .lc-bottom .shards .shard.s1{width:120%;right:-10%;clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}
+  .lc-bottom span{position:relative;z-index:1;display:flex;align-items:center;gap:.35rem}
+  .lc-bottom svg{width:14px;height:14px}
+  .rewards{display:grid;gap:1rem;margin-top:2rem}
+  .reward{display:flex;gap:1.2rem;align-items:flex-start;padding:1.3rem 1.4rem;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);transition:border-color .4s,transform .4s var(--ease)}
+  .reward.unlocked{border-color:var(--blue-bright);transform:translateX(6px)}
+  .reward .r-num{flex:none;width:46px;height:46px;border-radius:10px;background:var(--blue);display:grid;place-items:center;font-weight:900;font-style:italic}
+  .reward h3{font-size:1rem;margin-bottom:.2rem}
+  .reward p{color:var(--muted);font-size:.88rem}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:1rem;text-align:center}
+
+  /* Booking */
+  .booking{background:var(--bg-2);overflow:hidden}
+  .booking .shards{opacity:.35}
+  .booking-grid{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+  .contact-list{display:grid;gap:1rem;margin-top:2rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:border-color .3s,transform .3s var(--ease)}
+  .contact-item:hover{border-color:var(--blue-bright);transform:translateX(6px)}
+  .contact-item .ci{width:44px;height:44px;flex:none;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+  .contact-item .ci svg{width:20px;height:20px}
+  .contact-item small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.15em}
+  .contact-item strong{font-weight:700;font-size:.98rem}
+
+  form.book{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:2.4rem;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+  .form-title{font-size:1.5rem;margin-bottom:1.6rem}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .field{display:flex;flex-direction:column;gap:.45rem}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#c9cdd5}
+  .field input,.field select,.field textarea{
+    font-family:inherit;font-size:.95rem;color:#fff;background:var(--bg-3);border:1.5px solid transparent;border-radius:8px;padding:.85rem 1rem;outline:none;
+    transition:border-color .3s,background .3s,box-shadow .3s;width:100%;
+  }
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9afbb' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:16px;padding-right:2.6rem}
+  .field input::placeholder,.field textarea::placeholder{color:#6d7380}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-bright);background:#262b33;box-shadow:0 0 0 4px rgba(58,107,255,.15)}
+  .field input[type=date]{color-scheme:dark}
+  .field textarea{resize:vertical;min-height:100px}
+  .field.err input,.field.err select{border-color:#ff5a6a}
+  .field .msg{font-size:.72rem;color:#ff7a87;display:none}
+  .field.err .msg{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:.6rem 1rem;border-radius:50px;border:1.5px solid var(--line);background:var(--bg-3);font-size:.82rem;font-weight:600;cursor:pointer;transition:.25s}
+  .chip input:checked + span{background:var(--blue);border-color:var(--blue);box-shadow:0 6px 16px -6px rgba(39,82,209,.8)}
+  .chip input:focus-visible + span{outline:2px solid var(--blue-bright);outline-offset:2px}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+  .form-foot p{font-size:.78rem;color:var(--muted);max-width:280px}
+  .success{display:none;text-align:center;padding:2rem 1rem}
+  .success.show{display:block;animation:fadeUp .6s var(--ease)}
+  .success .tick{width:84px;height:84px;margin:0 auto 1.4rem;border-radius:50%;background:var(--blue);display:grid;place-items:center;animation:stampPop .5s var(--ease)}
+  .success .tick svg{width:40px;height:40px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:tick .6s .2s var(--ease) forwards}
+  .success h3{font-size:1.6rem;margin-bottom:.6rem}
+  .success p{color:var(--muted);margin-bottom:1.4rem}
+
+  /* Footer */
+  footer{padding:4rem 0 2rem;border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+  .foot-brand{display:flex;flex-direction:column;gap:.7rem;align-items:flex-start}
+  .foot-brand svg{height:44px;width:auto}
+  .socials{display:flex;gap:.8rem}
+  .socials a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s var(--ease)}
+  .socials a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-4px)}
+  .socials svg{width:19px;height:19px}
+  .copy{margin-top:3rem;color:#6d7380;font-size:.78rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+  /* Floating book button (mobile) */
+  .fab{position:fixed;right:1rem;bottom:1rem;z-index:40;display:none;box-shadow:0 12px 30px -8px rgba(39,82,209,.8)}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid,.loyalty-wrap,.booking-grid{grid-template-columns:1fr}
+    .hero-grid{gap:4rem}
+    .logo-card{max-width:520px;width:100%;margin-inline:auto}
+    .services-grid,.price-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:3rem}
+    .steps::before{display:none}
+  }
+  @media (max-width:720px){
+    .nav-links{position:fixed;inset:0;background:rgba(21,23,27,.97);flex-direction:column;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s}
+    .nav-links.open{opacity:1;pointer-events:auto}
+    .nav-links a:not(.btn){font-size:1.3rem}
+    .burger{display:block;z-index:60}
+    .services-grid,.price-grid,.addon-list,.form-grid{grid-template-columns:1fr}
+    form.book{padding:1.6rem}
+    section{padding:5rem 0}
+    .hero-stats{gap:1.2rem;justify-content:space-between}
+    .hero-stats div strong{font-size:1.05rem}
+    .hero-stats div span{font-size:.6rem;letter-spacing:.1em}
+    .fab{display:inline-flex}
+    .price-tabs button{padding:.6rem .9rem;font-size:.72rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MV LOGO (recreated as SVG) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mv-logo" viewBox="0 0 640 200">
+      <!-- White "M" strokes; the last one doubles as the left side of the V -->
+      <polygon class="st" fill="#fff" points="0,200 62,200 112,0 50,0"/>
+      <polygon class="st" fill="#fff" points="50,0 112,0 228,200 166,200"/>
+      <polygon class="st" fill="#fff" points="166,200 228,200 330,0 268,0"/>
+      <polygon class="st" fill="#fff" points="268,0 330,0 446,200 384,200"/>
+      <!-- Blue right stroke of the "V" -->
+      <polygon class="st" fill="#2752d1" points="384,200 446,200 584,0 522,0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header id="top">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="MV Valeting home">
+      <svg class="mv static" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+      <span>VALETING</span>
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#prices">Prices</a>
+      <a href="#loyalty">Loyalty</a>
+      <a href="#book">Contact</a>
+      <a href="#book" class="btn">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="shards">
+    <div class="shard s4"></div>
+    <div class="shard s1" style="opacity:.25"></div>
+    <div class="shard s2" style="opacity:.25"></div>
+    <div class="shard s3"></div>
+  </div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Mobile Car Valeting</span>
+      <h1>
+        <span class="line"><span>Showroom shine,</span></span>
+        <span class="line"><span>right on your</span></span>
+        <span class="line"><span class="blue">driveway.</span></span>
+      </h1>
+      <p class="lead">We come to you with everything we need to bring your car back to its best, inside and out. No queues, no driving anywhere. Just a spotless car waiting outside your door.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn">Book an appointment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#prices" class="btn ghost">View prices</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>100%</strong><span>Mobile</span></div>
+        <div><strong>At your door</strong><span>Home or work</span></div>
+        <div><strong>Rewards</strong><span>Loyalty card</span></div>
+      </div>
+    </div>
+
+    <div class="logo-card" aria-label="MV Valeting logo">
+      <svg class="mv" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+      <div class="wordmark">VALETING</div>
+      <div class="book-tag">BOOK NOW</div>
+      <div class="card-email">valetingmv@gmail.com</div>
+    </div>
+  </div>
+  <a href="#services" class="scroll-cue" aria-label="Scroll down"></a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Interior Refresh</span><span>Full Interior Valet</span><span>Exterior Wash</span><span>Smell Removal</span><span>We Come To You</span><span>Full Valet</span>
+    <span>Interior Refresh</span><span>Full Interior Valet</span><span>Exterior Wash</span><span>Smell Removal</span><span>We Come To You</span><span>Full Valet</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Every kind of <span class="blue">clean</span></h2>
+      <p class="lead">From a quick tidy-up to a deep clean of every surface, pick the service that suits your car. We do it all on your driveway.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service reveal">
+        <span class="num">01</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 10.5a6 6 0 0 1-12 0C6 10 9 7 12 3z"/></svg></div>
+        <h3>Exterior Wash</h3>
+        <p>Snow foam pre-wash, safe two-bucket hand wash, wheels and tyres cleaned and dressed, then a streak-free dry.</p>
+      </article>
+      <article class="service reveal d1">
+        <span class="num">02</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9"/><path d="M2 18h20M7 14h10"/></svg></div>
+        <h3>Interior Refresh</h3>
+        <p>A thorough hoover, dashboard and console wipe down, door cards, windows inside and a fresh scent to finish.</p>
+      </article>
+      <article class="service reveal d2">
+        <span class="num">03</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg></div>
+        <h3>Full Interior Valet</h3>
+        <p>A deep clean of every surface: seats and carpets shampooed, plastics cleaned and protected, every corner detailed.</p>
+      </article>
+      <article class="service reveal">
+        <span class="num">04</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4h-2M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg></div>
+        <h3>Full Valet</h3>
+        <p>The complete package. A full exterior wash combined with our full interior valet, so your car feels brand new.</p>
+      </article>
+      <article class="service reveal d1">
+        <span class="num">05</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3-2 5 2 8 0s5-2 8 0M4 13c3-2 5 2 8 0s5-2 8 0M4 18c3-2 5 2 8 0s5-2 8 0"/></svg></div>
+        <h3>Smell Removal</h3>
+        <p>Tackles stubborn odours from smoke, pets, food and damp at the source rather than just masking them.</p>
+      </article>
+      <article class="service reveal d2">
+        <span class="num">06</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>We Come To You</h3>
+        <p>At home or at work, we bring the kit to you. All you need to do is hand over the keys and relax.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Clean car in <span class="blue">4 steps</span></h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step reveal"><div class="dot">1</div><h3>Book</h3><p>Fill in the form below or give us a call.</p></div>
+      <div class="step reveal d1"><div class="dot">2</div><h3>Confirm</h3><p>We confirm your date, time and price.</p></div>
+      <div class="step reveal d2"><div class="dot">3</div><h3>We arrive</h3><p>We turn up on your driveway, fully equipped.</p></div>
+      <div class="step reveal d3"><div class="dot">4</div><h3>Enjoy</h3><p>Hand back the keys to a spotless car.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICES ============ -->
+<section id="prices">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Price list</span>
+      <h2>Simple, honest <span class="blue">pricing</span></h2>
+      <p class="lead">Choose your vehicle size to see prices.</p>
+    </div>
+    <div style="text-align:center" class="reveal">
+      <div class="price-tabs" id="priceTabs" role="tablist"><span class="pill"></span></div>
+    </div>
+    <div class="price-grid" id="priceGrid"></div>
+
+    <div class="addons reveal">
+      <h3>Add-ons</h3>
+      <div class="addon-list" id="addonList"></div>
+    </div>
+    <p class="price-note" id="priceNote"></p>
+  </div>
+</section>
+
+<!-- ============ LOYALTY ============ -->
+<section id="loyalty" style="background:var(--bg-2)">
+  <div class="container loyalty-wrap">
+    <div class="reveal">
+      <span class="eyebrow">Loyalty card</span>
+      <h2>Get rewarded for <span class="blue">every clean</span></h2>
+      <p class="lead">Every visit earns a stamp on your MV Valeting loyalty card. Complete a row and get a free reward.</p>
+      <div class="rewards">
+        <div class="reward" id="reward1">
+          <div class="r-num">1</div>
+          <div><h3>1st row: Free interior refresh</h3><p>Includes 1x air freshener and smell removal.</p></div>
+        </div>
+        <div class="reward" id="reward2">
+          <div class="r-num">2</div>
+          <div><h3>2nd row: Free full interior valet</h3><p>A full session, completely free.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <div class="loyalty-card">
+        <div class="lc-top">
+          <div class="shards"><div class="shard s1"></div><div class="shard s2"></div><div class="shard s3"></div></div>
+          <div class="lc-title">LOYALTY CARD</div>
+          <div class="lc-sub">Receive free rewards for every row completed</div>
+          <div class="lc-rows">
+            <div><b>1st row</b>Free interior refresh<br>- 1x air freshener<br>- Smell removal</div>
+            <div><b>2nd row</b>Free full interior valet<br>- Full session for free</div>
+          </div>
+        </div>
+        <div class="lc-stamps" id="stamps"></div>
+        <div class="lc-bottom">
+          <div class="shards"><div class="shard s1"></div><div class="shard s2"></div></div>
+          <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>07572######</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>MVVALETING</span>
+          <span><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg>MVVALETING</span>
+        </div>
+      </div>
+      <p class="hint">Tap the circles to see how it works</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING ============ -->
+<section id="book" class="booking">
+  <div class="shards"><div class="shard s4"></div><div class="shard s3"></div></div>
+  <div class="container booking-grid">
+    <div class="reveal">
+      <span class="eyebrow">Book now</span>
+      <h2>Book your <span class="blue">appointment</span></h2>
+      <p class="lead">Tell us about your car and when suits you. We'll get back to you to confirm your booking.</p>
+      <div class="contact-list">
+        <a class="contact-item" href="tel:07572######">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div>
+          <div><small>Call or text</small><strong>07572 ######</strong></div>
+        </a>
+        <a class="contact-item" href="mailto:valetingmv@gmail.com">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><small>Email</small><strong>valetingmv@gmail.com</strong></div>
+        </a>
+        <a class="contact-item" href="https://www.instagram.com/mvvaleting" target="_blank" rel="noopener">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></div>
+          <div><small>Instagram</small><strong>@MVVALETING</strong></div>
+        </a>
+        <a class="contact-item" href="https://www.tiktok.com/@mvvaleting" target="_blank" rel="noopener">
+          <div class="ci"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></div>
+          <div><small>TikTok</small><strong>@MVVALETING</strong></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal d1">
+      <form class="book" id="bookingForm" novalidate>
+        <div id="formBody">
+          <h3 class="form-title">Appointment request</h3>
+          <div class="form-grid">
+            <div class="field"><label for="name">Full name</label><input id="name" name="name" placeholder="John Smith" required><span class="msg">Please enter your name</span></div>
+            <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="07..." required><span class="msg">Please enter a valid phone number</span></div>
+            <div class="field full"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@example.com" required><span class="msg">Please enter a valid email</span></div>
+            <div class="field full"><label for="address">Address</label><input id="address" name="address" placeholder="House number, street, town" required><span class="msg">We need your address to come to you</span></div>
+            <div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode" placeholder="AB1 2CD" required><span class="msg">Please enter your postcode</span></div>
+            <div class="field"><label for="vehicle">Car make &amp; model</label><input id="vehicle" name="vehicle" placeholder="e.g. Ford Focus"></div>
+            <div class="field full"><label>Vehicle size</label>
+              <div class="chips" id="sizeChips"></div>
+            </div>
+            <div class="field full"><label for="service">Service</label>
+              <select id="service" name="service" required><option value="">Choose a service</option></select>
+              <span class="msg">Please choose a service</span>
+            </div>
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required><span class="msg">Please pick a date</span></div>
+            <div class="field"><label for="time">Preferred time</label>
+              <select id="time" name="time" required>
+                <option value="">Choose a time</option>
+                <option>Morning (8am - 12pm)</option>
+                <option>Afternoon (12pm - 4pm)</option>
+                <option>Evening (4pm - 7pm)</option>
+              </select>
+              <span class="msg">Please pick a time</span>
+            </div>
+            <div class="field full"><label for="notes">Anything else?</label><textarea id="notes" name="notes" placeholder="Pet hair, stains, access to water/power, parking info..."></textarea></div>
+          </div>
+          <div class="form-foot">
+            <p>We'll contact you to confirm your booking and price.</p>
+            <button type="submit" class="btn">Request booking
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="success" id="success">
+          <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
+          <h3>Request sent!</h3>
+          <p>Thanks! We'll be in touch shortly to confirm your appointment.</p>
+          <button type="button" class="btn ghost" id="again">Book another</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="foot-brand">
+        <svg class="mv static" viewBox="0 0 640 200"><use href="#mv-logo"/></svg>
+        <div class="wordmark" style="font-size:.72rem">VALETING</div>
+      </div>
+      <div class="socials">
+        <a href="tel:07572######" aria-label="Call"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+        <a href="mailto:valetingmv@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        <a href="https://www.instagram.com/mvvaleting" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+        <a href="https://www.tiktok.com/@mvvaleting" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 3a4.5 4.5 0 0 0 4 4v3a7.5 7.5 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V3z"/></svg></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>&copy; <span id="year"></span> MV Valeting. All rights reserved.</span>
+      <span>Mobile car valeting, on your driveway.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#book" class="btn fab">Book Now</a>
+
+<script>
+/* =====================================================================
+   PRICE LIST - EDIT YOUR PRICES HERE
+   ---------------------------------------------------------------------
+   • Change any "TBC" to a number, e.g.  small: 25
+   • Numbers show as "£25". Text (like "TBC" or "POA") shows as written.
+   • Add/remove services by copying a { ... } block.
+   • The booking form's service list updates automatically from this.
+   ===================================================================== */
+const PRICES = {
+  sizes: [
+    { id: "small",  label: "Small car" },     // e.g. hatchbacks
+    { id: "medium", label: "Medium car" },    // e.g. saloons, estates
+    { id: "large",  label: "Large / SUV" }    // e.g. 4x4s, 7-seaters, vans
+  ],
+  packages: [
+    {
+      name: "Interior Refresh",
+      desc: "A quick, thorough tidy of the inside.",
+      prices: { small: "TBC", medium: "TBC", large: "TBC" },
+      features: ["Full hoover inc. boot", "Dash & console wipe down", "Interior glass cleaned", "Air freshener"]
+    },
+    {
+      name: "Full Valet",
+      desc: "Our complete inside and out package.",
+      featured: true,                     // highlighted in blue
+      prices: { small: "TBC", medium: "TBC", large: "TBC" },
+      features: ["Everything in the interior valet", "Snow foam & hand wash", "Wheels & tyres cleaned + dressed", "Exterior glass & door shuts"]
+    },
+    {
+      name: "Full Interior Valet",
+      desc: "A deep clean of every interior surface.",
+      prices: { small: "TBC", medium: "TBC", large: "TBC" },
+      features: ["Seats & carpets shampooed", "Plastics cleaned & protected", "Door cards & vents detailed", "Smell removal"]
+    }
+  ],
+  addons: [
+    { name: "Exterior Wash only",     price: "TBC" },
+    { name: "Smell removal",          price: "TBC" },
+    { name: "Pet hair removal",       price: "TBC" },
+    { name: "Leather clean & condition", price: "TBC" }
+  ],
+  note: "Prices coming soon. Final price may vary depending on the condition of the vehicle."
+};
+/* ===================================================================== */
+
+const fmt = v => typeof v === "number" ? "£" + v : v;
+let currentSize = PRICES.sizes[0].id;
+
+// Price tabs
+const tabs = document.getElementById("priceTabs");
+const pill = tabs.querySelector(".pill");
+PRICES.sizes.forEach((s,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = s.label; b.dataset.size = s.id; b.setAttribute("role","tab");
+  if(i===0) b.classList.add("active");
+  b.onclick = () => { currentSize = s.id; tabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b)); movePill(); renderPrices(true); };
+  tabs.appendChild(b);
+});
+function movePill(){
+  const a = tabs.querySelector("button.active");
+  pill.style.left = a.offsetLeft + "px"; pill.style.width = a.offsetWidth + "px";
+}
+window.addEventListener("resize", movePill);
+document.fonts && document.fonts.ready.then(movePill);
+setTimeout(movePill,50);
+
+function renderPrices(animate){
+  const grid = document.getElementById("priceGrid");
+  grid.innerHTML = PRICES.packages.map((p,i) => `
+    <div class="price-card ${p.featured?'featured':''} ${animate?'price-swap':'reveal d'+i}" style="${animate?'animation-delay:'+i*0.07+'s':''}">
+      ${p.featured?'<span class="badge">Most popular</span>':''}
+      <h3>${p.name}</h3>
+      <p class="muted">${p.desc}</p>
+      <div class="price">${typeof p.prices[currentSize]==="number"?'<small>From</small>':''}<strong>${fmt(p.prices[currentSize])}</strong></div>
+      <ul>${p.features.map(f=>`<li>${f}</li>`).join("")}</ul>
+      <a href="#book" class="btn" data-service="${p.name}">Book this</a>
+    </div>`).join("");
+  grid.querySelectorAll("[data-service]").forEach(a => a.addEventListener("click", () => {
+    document.getElementById("service").value = a.dataset.service;
+    const chip = document.querySelector(`#sizeChips input[value="${currentSize}"]`); if(chip) chip.checked = true;
+  }));
+  if(!animate) grid.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}
+document.getElementById("addonList").innerHTML = PRICES.addons.map(a=>`<div class="addon-row"><span>${a.name}</span><span>${fmt(a.price)}</span></div>`).join("");
+document.getElementById("priceNote").textContent = PRICES.note;
+
+// Booking form: services + sizes from price list
+const sel = document.getElementById("service");
+[...PRICES.packages.map(p=>p.name), ...PRICES.addons.map(a=>a.name), "Not sure - please advise"].forEach(n=>{
+  const o=document.createElement("option"); o.textContent=n; o.value=n; sel.appendChild(o);
+});
+document.getElementById("sizeChips").innerHTML = PRICES.sizes.map((s,i)=>`<label class="chip"><input type="radio" name="size" value="${s.id}" ${i===0?'checked':''}><span>${s.label}</span></label>`).join("");
+
+// Date: no past dates
+const dateIn = document.getElementById("date");
+const t = new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
+dateIn.min = t.toISOString().split("T")[0];
+
+/* Booking submission
+   By default this opens the customer's email app with the booking filled in,
+   addressed to valetingmv@gmail.com.
+   To receive bookings automatically instead, create a free form at formspree.io
+   and paste your form URL below, e.g. "https://formspree.io/f/abcdwxyz"        */
+const FORM_ENDPOINT = "";
+const BOOKING_EMAIL = "valetingmv@gmail.com";
+
+const form = document.getElementById("bookingForm");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  let ok = true;
+  form.querySelectorAll("[required]").forEach(inp=>{
+    const f = inp.closest(".field");
+    let valid = inp.value.trim() !== "";
+    if(inp.type==="email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+    if(inp.type==="tel") valid = inp.value.replace(/\D/g,"").length >= 10;
+    f.classList.toggle("err", !valid);
+    if(!valid) ok = false;
+  });
+  if(!ok){ form.querySelector(".err input, .err select").focus(); return; }
+
+  const data = Object.fromEntries(new FormData(form));
+  data.size = (PRICES.sizes.find(s=>s.id===data.size)||{}).label || "";
+  const lines = [
+    `Name: ${data.name}`, `Phone: ${data.phone}`, `Email: ${data.email}`,
+    `Address: ${data.address}, ${data.postcode}`, `Car: ${data.vehicle||"-"} (${data.size})`,
+    `Service: ${data.service}`, `Date: ${data.date}`, `Time: ${data.time}`, `Notes: ${data.notes||"-"}`
+  ];
+
+  if(FORM_ENDPOINT){
+    try{
+      await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(data)});
+    }catch(err){ alertFallback(); return; }
+  } else {
+    window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Booking request - "+data.service)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  }
+  document.getElementById("formBody").style.display="none";
+  document.getElementById("success").classList.add("show");
+});
+function alertFallback(){ window.location.href = `mailto:${BOOKING_EMAIL}`; }
+form.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",()=>i.closest(".field")?.classList.remove("err")));
+document.getElementById("again").onclick = () => {
+  form.reset(); document.getElementById("success").classList.remove("show"); document.getElementById("formBody").style.display="";
+  form.querySelector('#sizeChips input').checked = true;
+};
+
+// Loyalty card stamps
+const stampsEl = document.getElementById("stamps");
+const tickSVG = '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+for(let i=0;i<10;i++){
+  const s=document.createElement("button"); s.type="button"; s.className="stamp"; s.setAttribute("aria-label","Stamp "+(i+1)); s.innerHTML=tickSVG;
+  s.onclick=()=>{ s.classList.toggle("on"); checkRewards(); };
+  stampsEl.appendChild(s);
+}
+function checkRewards(){
+  const st=[...stampsEl.children];
+  document.getElementById("reward1").classList.toggle("unlocked", st.slice(0,5).every(x=>x.classList.contains("on")));
+  document.getElementById("reward2").classList.toggle("unlocked", st.slice(5).every(x=>x.classList.contains("on")));
+}
+
+// Nav
+const header=document.querySelector("header");
+addEventListener("scroll",()=>header.classList.toggle("scrolled",scrollY>30),{passive:true});
+const burger=document.querySelector(".burger"), links=document.querySelector(".nav-links");
+burger.onclick=()=>{const o=links.classList.toggle("open");burger.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""};
+links.querySelectorAll("a").forEach(a=>a.onclick=()=>{links.classList.remove("open");burger.classList.remove("open");document.body.style.overflow=""});
+
+// Scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add("in"); io.unobserve(e.target);
+    if(e.target.id==="loyalty-trigger") demoStamps();
+  }
+}),{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const stepsIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");stepsIO.disconnect()}}),{threshold:.4});
+stepsIO.observe(document.getElementById("steps"));
+
+// Animate the first stamp when the loyalty card comes into view (like the real card)
+const cardIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>stampsEl.children[0].classList.add("on"),500);cardIO.disconnect()}}),{threshold:.5});
+cardIO.observe(stampsEl);
+
+renderPrices(false);
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
