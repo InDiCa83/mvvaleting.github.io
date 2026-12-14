@@ -183,6 +183,157 @@
   .service p{color:var(--muted);font-size:.93rem;position:relative}
   .service .num{position:absolute;top:1.4rem;right:1.6rem;font-weight:900;font-style:italic;font-size:2.6rem;color:rgba(255,255,255,.05)}
 
+  /* ---------- Services: animated car ---------- */
+  .mode-tabs button{padding:.75rem 1.8rem}
+  .svc-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:start}
+  .stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+    background:radial-gradient(ellipse at 50% 85%,#2a3040 0%,#1a1d23 55%,#141619 100%);padding:4.2rem 1rem 2.6rem}
+  .stage .shards{opacity:.6}
+  .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,transparent,rgba(39,82,209,.12));pointer-events:none}
+  .stage-top{position:absolute;top:1.2rem;left:1.4rem;right:1.4rem;display:flex;align-items:center;gap:.9rem;z-index:2}
+  .stage-count{font-weight:800;font-size:.75rem;letter-spacing:.15em;background:var(--blue);padding:.3rem .7rem;border-radius:4px}
+  .stage-title{font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.15rem}
+  .stage-title.swap{animation:fadeUp .5s var(--ease)}
+  .car-svg{position:relative;z-index:1;width:100%;height:auto;overflow:visible}
+  .stage-dots{position:absolute;left:0;right:0;bottom:1.1rem;display:flex;justify-content:center;gap:.45rem;z-index:2}
+  .stage-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:.35s var(--ease)}
+  .stage-dots span.on{width:26px;border-radius:5px;background:var(--blue-bright)}
+
+  /* car states */
+  .car-svg .spark,.car-svg .dust,.car-svg .stain,.car-svg .bubble,.car-svg .junk,.car-svg .foam,.car-svg .pad,.car-svg .bead,.car-svg .shield,.car-svg .coat,.car-svg .wheel{transform-box:fill-box}
+  .body-paint,.body-line,.interior,.glass,.details,.hl{transition:opacity .6s var(--ease)}
+  .glass{fill:url(#glassGrad)}
+  .hl{opacity:.12}
+  .stage.interior .body-paint{opacity:.18}
+  .stage.interior .body-line{opacity:1}
+  .stage.interior .interior{opacity:1}
+  .stage.interior .glass{fill:rgba(160,190,255,.08);stroke:rgba(58,107,255,.6);stroke-width:1.5}
+  .stage.interior .details{opacity:.45}
+  .stage.interior .hl{opacity:0}
+  .stage.exterior .body-paint{opacity:1}
+  .stage.exterior .body-line{opacity:0}
+  .stage.exterior .interior{opacity:0}
+  .car.drive{animation:driveIn 1s var(--ease)}
+  .car.drive .wheel{animation:spin 1s var(--ease)}
+  .wheel{transform-origin:center}
+  @keyframes driveIn{from{transform:translateX(-90px);opacity:0}}
+  @keyframes spin{from{transform:rotate(-300deg)}}
+
+  .fx{display:none}
+  .fx.on{display:inline}
+  .spark{transform-origin:center;transform:scale(0);animation:spark 1.1s var(--ease) both}
+  @keyframes spark{0%{transform:scale(0) rotate(0);opacity:0}40%{transform:scale(1.2) rotate(45deg);opacity:1}100%{transform:scale(.9) rotate(90deg);opacity:0}}
+
+  /* vacuum */
+  .dust{transform-origin:center;animation:dustGone .35s ease-in both}
+  @keyframes dustGone{from{opacity:1}to{opacity:0;transform:translateY(6px) scale(.1)}}
+  .vac{animation:vacSweep 4s linear both}
+  @keyframes vacSweep{0%{transform:translateX(0);opacity:0}8%{transform:translateX(0);opacity:1}80%{transform:translateX(280px);opacity:1}100%{transform:translateX(280px);opacity:0}}
+
+  /* stain */
+  .stain{transform-origin:center;animation:stainGone 3.6s ease-in-out both}
+  @keyframes stainGone{0%,30%{opacity:.9;transform:scale(1)}85%,100%{opacity:0;transform:scale(.25)}}
+  .bottle{animation:bottle 1.8s var(--ease) both}
+  @keyframes bottle{0%{opacity:0;transform:translateY(-14px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+  .mist{opacity:0;animation:mist .35s .45s 2 alternate both}
+  @keyframes mist{to{opacity:1}}
+  .brush-show{animation:brushShow 4.2s both}
+  @keyframes brushShow{0%,26%{opacity:0}32%,80%{opacity:1}90%,100%{opacity:0}}
+  .brush{animation:scrub .22s 1.3s 10 alternate ease-in-out both}
+  @keyframes scrub{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+  .bubble{opacity:0;transform-origin:center;animation:bubble 1s ease-out both}
+  @keyframes bubble{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.2)}}
+
+  /* glass */
+  .smudge{animation:fadeOut .45s ease-out both}
+  @keyframes fadeOut{to{opacity:0}}
+  .cloth-move{animation:clothMove 3.6s linear both}
+  @keyframes clothMove{0%{transform:translateX(0);opacity:0}10%{transform:translateX(0);opacity:1}88%{transform:translateX(300px);opacity:1}100%{transform:translateX(300px);opacity:0}}
+  .cloth-bob{animation:bob .3s infinite alternate ease-in-out}
+  @keyframes bob{from{transform:translateY(-7px) rotate(-8deg)}to{transform:translateY(7px) rotate(8deg)}}
+  .glare{opacity:0;animation:glare 1s 3.1s ease-in-out both}
+  @keyframes glare{0%{opacity:1;transform:skewX(-20deg) translateX(0)}100%{opacity:1;transform:skewX(-20deg) translateX(440px)}}
+
+  /* boot */
+  .boot-zone{animation:zone 1.2s ease-in-out 3 alternate both}
+  @keyframes zone{from{opacity:.25}to{opacity:1}}
+  .junk{transform-origin:center;animation:junkOut .5s ease-in both}
+  @keyframes junkOut{from{opacity:1}to{opacity:0;transform:translate(-10px,-30px) scale(.3)}}
+  .boot-vac{animation:bootVac 3.6s linear both}
+  @keyframes bootVac{0%{transform:translateX(0);opacity:0}25%{transform:translateX(0);opacity:1}85%{transform:translateX(60px);opacity:1}100%{transform:translateX(60px);opacity:0}}
+  .floor-shine{opacity:0;animation:floorShine .8s 3.2s ease-in-out both}
+  @keyframes floorShine{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(60px)}}
+
+  /* scent */
+  .drop{animation:dropIn .9s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes dropIn{from{transform:translateY(-50px);opacity:0}}
+  .swing{transform-box:view-box;transform-origin:0 0;animation:swing 1.6s .6s ease-in-out infinite alternate}
+  @keyframes swing{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+  .waft{opacity:0;animation:waft 2.4s ease-out infinite}
+  @keyframes waft{0%{opacity:0;transform:translate(0,0)}25%{opacity:.95}100%{opacity:0;transform:translate(-150px,-26px)}}
+
+  /* foam */
+  .foam{transform-origin:center;animation:foamPop .45s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes foamPop{from{transform:scale(0);opacity:0}}
+  .lance{animation:lance 3.8s linear both}
+  @keyframes lance{0%{transform:translateX(0);opacity:0}6%{opacity:1;transform:translateX(0)}88%{transform:translateX(-560px);opacity:1}100%{transform:translateX(-560px);opacity:0}}
+  .spray{animation:flicker .12s infinite alternate}
+  @keyframes flicker{from{opacity:.6}to{opacity:1}}
+
+  /* wash */
+  .wash-foam{animation:fadeOut .6s ease-out both}
+  .rain{animation:rain .7s linear infinite}
+  @keyframes rain{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(150px);opacity:0}}
+  .mitt-move{animation:mittMove 3.6s linear both}
+  @keyframes mittMove{0%{transform:translateX(0);opacity:0}8%{transform:translateX(0);opacity:1}90%{transform:translateX(-560px);opacity:1}100%{transform:translateX(-560px);opacity:0}}
+  .mitt-bob{animation:bob .35s infinite alternate ease-in-out}
+
+  /* polish */
+  .swirl{animation:fadeOut .5s ease-out both}
+  .polisher{animation:polMove 3.8s linear both}
+  @keyframes polMove{0%{transform:translateX(0);opacity:0}8%{transform:translateX(0);opacity:1}88%{transform:translateX(-440px);opacity:1}100%{transform:translateX(-440px);opacity:0}}
+  .pol-bob{animation:polBob .5s infinite alternate ease-in-out}
+  @keyframes polBob{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+  .pad{transform-origin:center;animation:padSpin .35s linear infinite}
+  @keyframes padSpin{to{transform:rotate(360deg)}}
+
+  /* buff */
+  .buff-move{animation:buffMove 3.2s linear both}
+  @keyframes buffMove{0%{transform:translateX(0);opacity:0}8%{transform:translateX(0);opacity:1}88%{transform:translateX(-420px);opacity:1}100%{transform:translateX(-420px);opacity:0}}
+  .orbit{transform-box:view-box;transform-origin:0 0;animation:padSpin .55s linear infinite}
+  .sweep{opacity:0;animation:sweep 1.3s 3s ease-in-out both}
+  @keyframes sweep{0%{opacity:1;transform:skewX(-20deg) translateX(0)}100%{opacity:1;transform:skewX(-20deg) translateX(1150px)}}
+
+  /* ceramic */
+  .coat{transform-origin:left center;animation:coat 2.4s .3s linear both}
+  @keyframes coat{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .applicator{animation:applic 2.4s .3s linear both}
+  @keyframes applic{0%{transform:translateX(0);opacity:1}92%{opacity:1}100%{transform:translateX(680px);opacity:0}}
+  .bead{transform-origin:center;animation:beadIn .35s cubic-bezier(.34,1.56,.64,1) both, beadRoll 1.1s ease-in forwards}
+  @keyframes beadIn{from{transform:scale(0)}}
+  @keyframes beadRoll{0%{transform:translateY(0);opacity:1}100%{transform:translateY(60px);opacity:0}}
+  .shield{transform-origin:center;animation:shieldIn .6s 2.9s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes shieldIn{from{transform:scale(0) translateY(20px);opacity:0}}
+
+  /* steps list */
+  .svc-steps{list-style:none;display:grid;gap:.7rem}
+  .svc-step{position:relative;overflow:hidden;border-radius:12px;background:var(--bg-2);border:1px solid var(--line);cursor:pointer;transition:border-color .35s,background .35s,transform .35s var(--ease)}
+  .svc-step:hover{border-color:rgba(58,107,255,.4)}
+  .svc-step button{all:unset;display:flex;gap:1rem;align-items:center;width:100%;padding:1rem 1.2rem;box-sizing:border-box;cursor:pointer}
+  .svc-step button:focus-visible{outline:2px solid var(--blue-bright);outline-offset:-2px;border-radius:12px}
+  .svc-step .n{flex:none;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-style:italic;background:rgba(39,82,209,.15);transition:background .35s}
+  .svc-step h3{font-size:1rem}
+  .svc-step .d{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.9rem;padding:0 1.2rem 0 4.4rem;transition:max-height .5s var(--ease),opacity .4s,padding .4s}
+  .svc-step.active{border-color:var(--blue-bright);background:#1f2430}
+  .svc-step.active .n{background:var(--blue)}
+  .svc-step.active .d{max-height:160px;opacity:1;padding-bottom:1.1rem}
+  .svc-step .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--blue-bright);transform:scaleX(0);transform-origin:left}
+  .svc-step.active .bar{animation:bar var(--dur,4.8s) linear forwards}
+  .svc-step.active.paused .bar{animation-play-state:paused}
+  @keyframes bar{to{transform:scaleX(1)}}
+  @media (max-width:960px){.svc-wrap{grid-template-columns:1fr}}
+  @media (max-width:720px){.stage{padding:3.6rem .4rem 2.4rem}.stage-title{font-size:.95rem}.mode-tabs button{padding:.6rem 1.3rem}}
+
   /* How it works */
   .how{background:var(--bg-2);overflow:hidden}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;position:relative}
@@ -426,56 +577,271 @@
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Interior Refresh</span><span>Full Interior Valet</span><span>Exterior Wash</span><span>Smell Removal</span><span>We Come To You</span><span>Full Valet</span>
-    <span>Interior Refresh</span><span>Full Interior Valet</span><span>Exterior Wash</span><span>Smell Removal</span><span>We Come To You</span><span>Full Valet</span>
+    <span>Vacuuming</span><span>Stain Removal</span><span>Glass Cleaning</span><span>Boot Cleaning</span><span>Custom Air Freshener</span><span>Snow Foam Wash</span><span>Polishing</span><span>Buffing</span><span>Ceramic Coating</span>
+    <span>Vacuuming</span><span>Stain Removal</span><span>Glass Cleaning</span><span>Boot Cleaning</span><span>Custom Air Freshener</span><span>Snow Foam Wash</span><span>Polishing</span><span>Buffing</span><span>Ceramic Coating</span>
   </div>
 </div>
 
-<!-- ============ SERVICES ============ -->
+<!-- ============ SERVICES (animated car) ============ -->
 <section id="services">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">What we do</span>
-      <h2>Every kind of <span class="blue">clean</span></h2>
-      <p class="lead">From a quick tidy-up to a deep clean of every surface, pick the service that suits your car. We do it all on your driveway.</p>
+      <h2>Every detail, <span class="blue">step by step</span></h2>
+      <p class="lead">See exactly what happens to your car. Choose interior or exterior and watch each stage of the clean, or tap a step to jump to it.</p>
     </div>
-    <div class="services-grid">
-      <article class="service reveal">
-        <span class="num">01</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 10.5a6 6 0 0 1-12 0C6 10 9 7 12 3z"/></svg></div>
-        <h3>Exterior Wash</h3>
-        <p>Snow foam pre-wash, safe two-bucket hand wash, wheels and tyres cleaned and dressed, then a streak-free dry.</p>
-      </article>
-      <article class="service reveal d1">
-        <span class="num">02</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9"/><path d="M2 18h20M7 14h10"/></svg></div>
-        <h3>Interior Refresh</h3>
-        <p>A thorough hoover, dashboard and console wipe down, door cards, windows inside and a fresh scent to finish.</p>
-      </article>
-      <article class="service reveal d2">
-        <span class="num">03</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg></div>
-        <h3>Full Interior Valet</h3>
-        <p>A deep clean of every surface: seats and carpets shampooed, plastics cleaned and protected, every corner detailed.</p>
-      </article>
-      <article class="service reveal">
-        <span class="num">04</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 5v4h-2M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg></div>
-        <h3>Full Valet</h3>
-        <p>The complete package. A full exterior wash combined with our full interior valet, so your car feels brand new.</p>
-      </article>
-      <article class="service reveal d1">
-        <span class="num">05</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8c3-2 5 2 8 0s5-2 8 0M4 13c3-2 5 2 8 0s5-2 8 0M4 18c3-2 5 2 8 0s5-2 8 0"/></svg></div>
-        <h3>Smell Removal</h3>
-        <p>Tackles stubborn odours from smoke, pets, food and damp at the source rather than just masking them.</p>
-      </article>
-      <article class="service reveal d2">
-        <span class="num">06</span>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>We Come To You</h3>
-        <p>At home or at work, we bring the kit to you. All you need to do is hand over the keys and relax.</p>
-      </article>
+
+    <div class="reveal" style="margin-bottom:2rem">
+      <div class="price-tabs mode-tabs" id="modeTabs" role="tablist">
+        <span class="pill"></span>
+        <button type="button" class="active" data-mode="interior">Interior</button>
+        <button type="button" data-mode="exterior">Exterior</button>
+      </div>
+    </div>
+
+    <div class="svc-wrap reveal d1">
+      <div class="stage interior" id="stage">
+        <div class="shards"><div class="shard s3"></div></div>
+        <div class="stage-top">
+          <span class="stage-count" id="stageCount">01 / 05</span>
+          <span class="stage-title" id="stageTitle">Vacuuming</span>
+        </div>
+
+        <svg class="car-svg" viewBox="0 0 820 340" aria-hidden="true">
+          <defs>
+            <path id="carBodyPath" d="M70 250 L70 208 Q72 182 102 174 L172 162 Q232 96 302 89 L468 87 Q522 90 566 150 L690 168 Q734 177 742 206 L744 244 Q742 262 722 265 L668 265 A58 58 0 0 0 552 265 L258 265 A58 58 0 0 0 142 265 L96 265 Q72 263 70 250 Z"/>
+            <path id="glassPath" d="M192 160 Q246 106 306 100 L464 98 Q506 101 544 153 Z"/>
+            <clipPath id="bodyClip"><use href="#carBodyPath"/></clipPath>
+            <clipPath id="glassClip"><use href="#glassPath"/></clipPath>
+            <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#525b6d"/><stop offset=".45" stop-color="#2c313b"/><stop offset="1" stop-color="#15181d"/>
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22345c"/><stop offset="1" stop-color="#0c1220"/>
+            </linearGradient>
+            <linearGradient id="shine" x1="0" x2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="ceramicGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#3a6bff" stop-opacity=".12"/><stop offset=".85" stop-color="#7aa5ff" stop-opacity=".38"/><stop offset="1" stop-color="#d3e1ff" stop-opacity=".75"/>
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="2.5"/></filter>
+          </defs>
+
+          <ellipse cx="410" cy="318" rx="340" ry="12" fill="rgba(0,0,0,.5)"/>
+
+          <g class="car" id="car">
+            <!-- body: painted (exterior) + outline (interior x-ray) -->
+            <use href="#carBodyPath" class="body-paint" fill="url(#paint)"/>
+            <use href="#carBodyPath" class="body-line" fill="rgba(58,107,255,.07)" stroke="#3a6bff" stroke-width="2.5"/>
+            <use href="#glassPath" class="glass" />
+            <path class="hl" d="M110 200 Q400 184 736 206" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- interior cutaway -->
+            <g class="interior" clip-path="url(#bodyClip)">
+              <rect x="150" y="240" width="420" height="12" rx="4" fill="#2a2f38"/>
+              <rect x="84" y="242" width="92" height="8" rx="3" fill="#2a2f38"/>
+              <!-- rear seat -->
+              <path d="M236 232 Q224 182 234 140 Q244 128 262 132 Q268 180 272 216 Z" fill="#4a5262"/>
+              <rect x="228" y="114" width="28" height="20" rx="8" fill="#4a5262"/>
+              <rect x="250" y="205" width="92" height="26" rx="10" fill="#555e70"/>
+              <!-- front seat -->
+              <path d="M410 234 Q398 184 408 140 Q418 128 436 132 Q442 180 446 216 Z" fill="#4a5262"/>
+              <rect x="402" y="114" width="28" height="20" rx="8" fill="#4a5262"/>
+              <rect x="424" y="207" width="82" height="24" rx="10" fill="#555e70"/>
+              <!-- dash + wheel -->
+              <path d="M520 178 L604 166 L650 180 L604 196 Z" fill="#353b46"/>
+              <line x1="560" y1="176" x2="526" y2="168" stroke="#6b7487" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="522" cy="166" rx="6" ry="24" transform="rotate(-22 522 166)" fill="none" stroke="#8a93a6" stroke-width="5"/>
+              <!-- mirror -->
+              <rect x="496" y="100" width="22" height="7" rx="3" fill="#6b7487"/>
+            </g>
+
+            <!-- details -->
+            <g class="details">
+              <rect x="372" y="98" width="12" height="62" fill="#20242b" class="pillar"/>
+              <path d="M380 162 L382 256 M550 156 Q558 205 554 250 M258 252 L552 252" stroke="rgba(0,0,0,.45)" stroke-width="2" fill="none"/>
+              <rect x="330" y="178" width="26" height="6" rx="3" fill="#7d8699"/>
+              <rect x="500" y="176" width="26" height="6" rx="3" fill="#7d8699"/>
+              <path d="M540 152 L562 145 Q570 152 561 161 L544 161 Z" fill="#2a2f38"/>
+              <path d="M700 184 L738 196 Q743 206 736 211 L704 203 Z" fill="#dbe6ff"/>
+              <path d="M72 196 L100 188 L104 200 L72 211 Z" fill="#e0303a"/>
+            </g>
+
+            <!-- wheels -->
+            <g transform="translate(200 268)"><g class="wheel">
+              <circle r="48" fill="#0c0d10"/><circle r="32" fill="#8a93a3"/><circle r="27" fill="#5c6474"/>
+              <path d="M0-27V27M-27 0H27M-19-19L19 19M19-19L-19 19" stroke="#9aa3b3" stroke-width="5"/>
+              <circle r="8" fill="#2752d1"/>
+            </g></g>
+            <g transform="translate(610 268)"><g class="wheel">
+              <circle r="48" fill="#0c0d10"/><circle r="32" fill="#8a93a3"/><circle r="27" fill="#5c6474"/>
+              <path d="M0-27V27M-27 0H27M-19-19L19 19M19-19L-19 19" stroke="#9aa3b3" stroke-width="5"/>
+              <circle r="8" fill="#2752d1"/>
+            </g></g>
+
+            <!-- ===== INTERIOR EFFECTS ===== -->
+            <!-- Vacuuming -->
+            <g class="fx" data-fx="vacuum">
+              <g fill="#b08a5a">
+                <circle class="dust" cx="268" cy="238" r="3.5" style="animation-delay:.51s"/>
+                <circle class="dust" cx="280" cy="204" r="3" style="animation-delay:.63s"/>
+                <circle class="dust" cx="290" cy="234" r="3" style="animation-delay:.73s"/>
+                <circle class="dust" cx="318" cy="240" r="4" style="animation-delay:1.02s"/>
+                <circle class="dust" cx="320" cy="206" r="3" style="animation-delay:1.04s"/>
+                <circle class="dust" cx="352" cy="236" r="3" style="animation-delay:1.37s"/>
+                <circle class="dust" cx="432" cy="239" r="3.5" style="animation-delay:2.19s"/>
+                <circle class="dust" cx="458" cy="234" r="3" style="animation-delay:2.46s"/>
+                <circle class="dust" cx="470" cy="208" r="3" style="animation-delay:2.58s"/>
+                <circle class="dust" cx="486" cy="240" r="4" style="animation-delay:2.75s"/>
+                <circle class="dust" cx="512" cy="236" r="3" style="animation-delay:3.01s"/>
+              </g>
+              <g class="vac">
+                <line x1="264" y1="232" x2="332" y2="70" stroke="#c9d1df" stroke-width="6" stroke-linecap="round"/>
+                <rect x="244" y="230" width="42" height="11" rx="4" fill="#3a6bff"/>
+                <path d="M250 246h8M262 246h8M274 246h8" stroke="#7fa3ff" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- Stain removal -->
+            <g class="fx" data-fx="stain">
+              <path class="stain" d="M280 212 Q284 204 296 206 Q310 203 313 213 Q317 223 302 225 Q288 229 282 221 Q275 216 280 212 Z" fill="#7a5a32"/>
+              <g class="bottle">
+                <rect x="334" y="160" width="22" height="34" rx="5" fill="#3a6bff"/>
+                <rect x="338" y="150" width="12" height="10" fill="#e8edf5"/>
+                <rect x="327" y="150" width="13" height="6" rx="2" fill="#e8edf5"/>
+                <polygon class="mist" points="327,153 292,200 318,210" fill="rgba(170,205,255,.55)"/>
+              </g>
+              <g class="brush-show"><g class="brush">
+                <rect x="282" y="186" width="34" height="7" rx="3" fill="#c9d1df"/>
+                <rect x="284" y="193" width="30" height="9" rx="2" fill="#3a6bff"/>
+              </g></g>
+              <g fill="none" stroke="#cfe0ff" stroke-width="1.5">
+                <circle class="bubble" cx="288" cy="206" r="3" style="animation-delay:1.4s"/>
+                <circle class="bubble" cx="300" cy="204" r="4" style="animation-delay:1.8s"/>
+                <circle class="bubble" cx="310" cy="208" r="2.5" style="animation-delay:2.2s"/>
+                <circle class="bubble" cx="294" cy="210" r="3" style="animation-delay:2.6s"/>
+              </g>
+              <g transform="translate(298 212)"><path class="spark" style="animation-delay:3.4s" d="M0-12L2.5-2.5L12 0L2.5 2.5L0 12L-2.5 2.5L-12 0L-2.5-2.5Z" fill="#fff"/></g>
+            </g>
+
+            <!-- Glass cleaning (interior + exterior) -->
+            <g class="fx" data-fx="glass">
+              <g clip-path="url(#glassClip)">
+                <g filter="url(#soft)" fill="rgba(214,188,140,.55)">
+                  <ellipse class="smudge" cx="250" cy="138" rx="20" ry="9" style="animation-delay:.68s"/>
+                  <ellipse class="smudge" cx="330" cy="124" rx="24" ry="10" style="animation-delay:1.43s"/>
+                  <ellipse class="smudge" cx="420" cy="130" rx="18" ry="11" style="animation-delay:2.27s"/>
+                  <ellipse class="smudge" cx="500" cy="132" rx="15" ry="13" style="animation-delay:3.01s"/>
+                </g>
+                <rect class="glare" x="150" y="90" width="60" height="80" fill="url(#shine)" transform="skewX(-20)"/>
+              </g>
+              <g class="cloth-move"><g class="cloth-bob">
+                <rect x="206" y="116" width="32" height="24" rx="6" fill="#3a6bff" stroke="#9bb7ff" stroke-width="2" stroke-dasharray="3 3"/>
+              </g></g>
+              <g transform="translate(300 120)"><path class="spark" style="animation-delay:3.3s" d="M0-12L2.5-2.5L12 0L2.5 2.5L0 12L-2.5 2.5L-12 0L-2.5-2.5Z" fill="#fff"/></g>
+              <g transform="translate(450 116)"><path class="spark" style="animation-delay:3.5s" d="M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z" fill="#fff"/></g>
+              <g transform="translate(518 140)"><path class="spark" style="animation-delay:3.7s" d="M0-8L2-2L8 0L2 2L0 8L-2 2L-8 0L-2-2Z" fill="#fff"/></g>
+            </g>
+
+            <!-- Boot cleaning -->
+            <g class="fx" data-fx="boot">
+              <path class="boot-zone" d="M84 182 L170 168 L176 250 L84 250 Z" fill="rgba(58,107,255,.12)" stroke="#3a6bff" stroke-width="2" stroke-dasharray="6 5"/>
+              <g class="junk" style="animation-delay:1.3s"><rect x="100" y="224" width="11" height="18" rx="2" fill="#c0392b"/><rect x="100" y="224" width="11" height="4" fill="#ddd"/></g>
+              <g class="junk" style="animation-delay:1.8s"><ellipse cx="128" cy="243" rx="8" ry="3" fill="#8a6d3b" transform="rotate(-15 128 243)"/></g>
+              <g class="junk" style="animation-delay:2.3s"><rect x="142" y="232" width="18" height="11" fill="#e6e6e6" transform="rotate(10 151 237)"/></g>
+              <g class="junk" style="animation-delay:2.7s" fill="#b08a5a"><circle cx="160" cy="244" r="3"/><circle cx="116" cy="245" r="2.5"/><circle cx="92" cy="244" r="2.5"/></g>
+              <g class="boot-vac">
+                <line x1="104" y1="238" x2="40" y2="120" stroke="#c9d1df" stroke-width="6" stroke-linecap="round"/>
+                <rect x="86" y="236" width="34" height="10" rx="4" fill="#3a6bff"/>
+              </g>
+              <rect class="floor-shine" x="84" y="242" width="40" height="8" fill="url(#shine)"/>
+              <g transform="translate(130 210)"><path class="spark" style="animation-delay:3.6s" d="M0-12L2.5-2.5L12 0L2.5 2.5L0 12L-2.5 2.5L-12 0L-2.5-2.5Z" fill="#fff"/></g>
+            </g>
+
+            <!-- Custom air freshener -->
+            <g class="fx" data-fx="scent">
+              <g fill="none" stroke="#8fb0ff" stroke-width="2.5" stroke-linecap="round">
+                <g transform="translate(470 150)"><path class="waft" style="animation-delay:.9s" d="M0 0q6-6 12 0t12 0t12 0"/></g>
+                <g transform="translate(440 120)"><path class="waft" style="animation-delay:1.5s" d="M0 0q6-6 12 0t12 0t12 0"/></g>
+                <g transform="translate(480 185)"><path class="waft" style="animation-delay:2.1s" d="M0 0q6-6 12 0t12 0t12 0"/></g>
+                <g transform="translate(450 140)"><path class="waft" style="animation-delay:2.7s" d="M0 0q6-6 12 0t12 0t12 0"/></g>
+                <g transform="translate(470 170)"><path class="waft" style="animation-delay:3.3s" d="M0 0q6-6 12 0t12 0t12 0"/></g>
+              </g>
+              <g transform="translate(507 107)"><g class="drop"><g class="swing">
+                <line x1="0" y1="0" x2="0" y2="22" stroke="#cfd6e4" stroke-width="1.5"/>
+                <path d="M-15 22 L15 22 L17 54 Q0 64 -17 54 Z" fill="#2752d1" stroke="#fff" stroke-width="1.5"/>
+                <text x="0" y="44" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-style="italic" font-size="12" fill="#fff">MV</text>
+              </g></g></g>
+            </g>
+
+            <!-- ===== EXTERIOR EFFECTS ===== -->
+            <!-- Snow foam -->
+            <g class="fx" data-fx="foam">
+              <g clip-path="url(#bodyClip)" class="foam-layer" id="foamLayer"></g>
+              <g transform="translate(730 30)"><g class="lance">
+                <polygon class="spray" points="0,14 -60,130 60,130" fill="rgba(255,255,255,.28)"/>
+                <line x1="0" y1="14" x2="40" y2="-20" stroke="#c9d1df" stroke-width="6" stroke-linecap="round"/>
+                <rect x="34" y="-38" width="22" height="26" rx="5" fill="#3a6bff"/>
+              </g></g>
+            </g>
+
+            <!-- Hand wash & rinse -->
+            <g class="fx" data-fx="wash">
+              <g clip-path="url(#bodyClip)" id="washLayer"></g>
+              <g id="rainLayer" stroke="#9cc0ff" stroke-width="2" stroke-linecap="round"></g>
+              <g transform="translate(690 200)"><g class="mitt-move"><g class="mitt-bob">
+                <path d="M-18 -14 Q-20 -26 -6 -26 L12 -26 Q24 -26 22 -12 L20 14 Q20 20 12 20 L-12 20 Q-20 20 -20 12 Z" fill="#3a6bff"/>
+                <path d="M-14 -20h30M-14 -12h32M-14 -4h32M-14 4h32" stroke="#7fa3ff" stroke-width="3" stroke-linecap="round"/>
+              </g></g></g>
+            </g>
+
+            <!-- Polishing -->
+            <g class="fx" data-fx="polish">
+              <g id="swirlLayer" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"></g>
+              <g transform="translate(700 214)"><g class="polisher"><g class="pol-bob">
+                <rect x="-8" y="-62" width="16" height="40" rx="6" fill="#c9d1df"/>
+                <rect x="-26" y="-30" width="52" height="12" rx="5" fill="#3a6bff"/>
+                <g class="pad"><circle r="24" fill="#1e3a99"/><circle r="24" fill="none" stroke="#7fa3ff" stroke-width="3" stroke-dasharray="8 6"/><circle r="6" fill="#c9d1df"/></g>
+              </g></g></g>
+            </g>
+
+            <!-- Buffing -->
+            <g class="fx" data-fx="buff">
+              <g clip-path="url(#bodyClip)">
+                <rect class="sweep" x="-220" y="60" width="160" height="240" fill="url(#shine)" transform="skewX(-20)"/>
+              </g>
+              <g transform="translate(680 205)"><g class="buff-move"><g class="orbit">
+                <g transform="translate(16 0)"><rect x="-17" y="-14" width="34" height="28" rx="5" fill="#4f7bff" stroke="#c4d4ff" stroke-width="2" stroke-dasharray="3 3"/></g>
+              </g></g></g>
+              <g transform="translate(250 190)"><path class="spark" style="animation-delay:3.5s" d="M0-12L2.5-2.5L12 0L2.5 2.5L0 12L-2.5 2.5L-12 0L-2.5-2.5Z" fill="#fff"/></g>
+              <g transform="translate(470 200)"><path class="spark" style="animation-delay:3.7s" d="M0-10L2-2L10 0L2 2L0 10L-2 2L-10 0L-2-2Z" fill="#fff"/></g>
+              <g transform="translate(660 186)"><path class="spark" style="animation-delay:3.9s" d="M0-12L2.5-2.5L12 0L2.5 2.5L0 12L-2.5 2.5L-12 0L-2.5-2.5Z" fill="#fff"/></g>
+            </g>
+
+            <!-- Ceramic coating -->
+            <g class="fx" data-fx="ceramic">
+              <g clip-path="url(#bodyClip)">
+                <rect class="coat" x="64" y="80" width="690" height="200" fill="url(#ceramicGrad)"/>
+                <g id="beadLayer"></g>
+              </g>
+              <g transform="translate(70 196)"><g class="applicator">
+                <rect x="-14" y="-10" width="28" height="20" rx="5" fill="#e8edf5"/>
+                <rect x="-14" y="-10" width="28" height="6" rx="3" fill="#3a6bff"/>
+              </g></g>
+              <g transform="translate(410 40)"><g class="shield">
+                <rect x="-82" y="-17" width="164" height="34" rx="17" fill="#2752d1" stroke="#9bb7ff" stroke-width="1.5"/>
+                <path d="M-62 -9 L-52 -12 L-42 -9 V-1 Q-42 7 -52 11 Q-62 7 -62 -1 Z" fill="#fff"/>
+                <text x="8" y="5" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-style="italic" font-size="13" fill="#fff" letter-spacing="1">PROTECTED</text>
+              </g></g>
+            </g>
+          </g>
+        </svg>
+
+        <div class="stage-dots" id="stageDots"></div>
+      </div>
+
+      <ol class="svc-steps" id="svcSteps"></ol>
     </div>
   </div>
 </section>
@@ -680,26 +1046,28 @@ const PRICES = {
       name: "Interior Refresh",
       desc: "A quick, thorough tidy of the inside.",
       prices: { small: "TBC", medium: "TBC", large: "TBC" },
-      features: ["Full hoover inc. boot", "Dash & console wipe down", "Interior glass cleaned", "Air freshener"]
+      features: ["Full vacuum inc. boot", "Dash & console wipe down", "Interior glass cleaned", "Custom MV air freshener"]
     },
     {
       name: "Full Valet",
       desc: "Our complete inside and out package.",
       featured: true,                     // highlighted in blue
       prices: { small: "TBC", medium: "TBC", large: "TBC" },
-      features: ["Everything in the interior valet", "Snow foam & hand wash", "Wheels & tyres cleaned + dressed", "Exterior glass & door shuts"]
+      features: ["Everything in the full interior valet", "Snow foam pre-wash", "Two-bucket hand wash & rinse", "Exterior glass, wheels & tyres"]
     },
     {
       name: "Full Interior Valet",
       desc: "A deep clean of every interior surface.",
       prices: { small: "TBC", medium: "TBC", large: "TBC" },
-      features: ["Seats & carpets shampooed", "Plastics cleaned & protected", "Door cards & vents detailed", "Smell removal"]
+      features: ["Deep vacuum of every surface", "Stain removal on seats & carpets", "Boot cleaned & wiped down", "Glass cleaned + custom air freshener"]
     }
   ],
   addons: [
-    { name: "Exterior Wash only",     price: "TBC" },
-    { name: "Smell removal",          price: "TBC" },
-    { name: "Pet hair removal",       price: "TBC" },
+    { name: "Exterior wash only",        price: "TBC" },
+    { name: "Machine polish & buff",     price: "TBC" },
+    { name: "Ceramic coating",           price: "TBC" },
+    { name: "Smell removal",             price: "TBC" },
+    { name: "Pet hair removal",          price: "TBC" },
     { name: "Leather clean & condition", price: "TBC" }
   ],
   note: "Prices coming soon. Final price may vary depending on the condition of the vehicle."
@@ -841,6 +1209,103 @@ stepsIO.observe(document.getElementById("steps"));
 // Animate the first stamp when the loyalty card comes into view (like the real card)
 const cardIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>stampsEl.children[0].classList.add("on"),500);cardIO.disconnect()}}),{threshold:.5});
 cardIO.observe(stampsEl);
+
+// ===== Services: animated car =====
+const SERVICES = {
+  interior: [
+    { fx:"vacuum", title:"Vacuuming", desc:"A full vacuum of seats, carpets and mats, getting into every gap and crevice, including under the seats." },
+    { fx:"stain",  title:"Stain removal", desc:"Stains on seats and carpets are pre-treated, worked in with a soft brush and lifted out of the fibres." },
+    { fx:"glass",  title:"Glass cleaning", desc:"The inside of every window and mirror is cleaned streak-free, removing film, smears and fingerprints." },
+    { fx:"boot",   title:"Boot cleaning", desc:"The boot is cleared, vacuumed and wiped down, including the floor, sides and boot lip." },
+    { fx:"scent",  title:"Custom air freshener", desc:"We finish with an MV Valeting custom air freshener, so your car smells as good as it looks." }
+  ],
+  exterior: [
+    { fx:"foam",    title:"Snow foam wash", desc:"Thick snow foam covers the car to soften and lift road grime before anything touches the paint." },
+    { fx:"wash",    title:"Hand wash & rinse", desc:"A safe two-bucket hand wash with a soft mitt, then a full rinse to carry the dirt and foam away." },
+    { fx:"polish",  title:"Polishing", desc:"Machine polishing removes light swirls and dull spots, bringing back depth and colour in the paint." },
+    { fx:"buff",    title:"Buffing", desc:"Polish residue is buffed off by hand with plush microfibre for a deep, glossy finish." },
+    { fx:"glass",   title:"Glass cleaning", desc:"Windscreen, windows and mirrors cleaned for a crystal-clear, streak-free finish." },
+    { fx:"ceramic", title:"Ceramic coating", desc:"A ceramic coating bonds to the paint for long-lasting protection and gloss. Water beads up and rolls straight off.", dur:5400 }
+  ]
+};
+const STEP_MS = 4800;
+(function(){
+  const stage=document.getElementById("stage"), car=document.getElementById("car");
+  const list=document.getElementById("svcSteps"), dots=document.getElementById("stageDots");
+  const titleEl=document.getElementById("stageTitle"), countEl=document.getElementById("stageCount");
+  const modeTabs=document.getElementById("modeTabs"), modePill=modeTabs.querySelector(".pill");
+  const NS="http://www.w3.org/2000/svg";
+  let mode="interior", idx=0, timer=null, visible=false;
+
+  // Generated effect layers
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+  const foamL=document.getElementById("foamLayer"), washL=document.getElementById("washLayer");
+  for(let x=76;x<=748;x+=14){for(let y=90;y<=264;y+=14){
+    const cx=x+rnd(-4,4), cy=y+rnd(-4,4), r=rnd(10,15);
+    el("circle",{cx,cy,r,class:"foam",fill:"#f3f6fb",style:`animation-delay:${(0.25+(730-cx)/560*3.1).toFixed(2)}s`},foamL);
+    el("circle",{cx,cy,r,class:"wash-foam",fill:"#f3f6fb",style:`animation-delay:${(0.35+(690-cx)/560*2.95).toFixed(2)}s`},washL);
+  }}
+  const rain=document.getElementById("rainLayer");
+  for(let i=0;i<26;i++){const x=rnd(90,740),y=rnd(40,110);el("line",{x1:x,y1:y,x2:x-3,y2:y+14,class:"rain",style:`animation-delay:${rnd(0,.7).toFixed(2)}s`},rain)}
+  const sw=document.getElementById("swirlLayer");
+  [[270,214],[330,226],[395,208],[455,222],[520,212],[585,224],[645,200],[700,214],[300,196],[600,196]].forEach(([x,y])=>{
+    const g=el("g",{class:"swirl",style:`animation-delay:${(0.4+(700-x)/440*2.9).toFixed(2)}s`},sw);
+    [6,11,16].forEach((r,i)=>el("circle",{cx:x,cy:y,r,"stroke-dasharray":`${r*1.6} ${r*1.1}`,transform:`rotate(${i*50} ${x} ${y})`},g));
+  });
+  const beads=document.getElementById("beadLayer");
+  for(let i=0;i<42;i++){
+    const x=rnd(90,735), y=x>190&&x<545?rnd(160,235):rnd(180,240), r=rnd(2.5,5.5);
+    el("circle",{cx:x,cy:y,r,class:"bead",fill:"rgba(205,225,255,.9)",stroke:"#fff","stroke-width":".7",style:`animation-delay:${(0.3+(x-70)/680*2.4+0.15).toFixed(2)}s, ${(3.6+rnd(0,.9)).toFixed(2)}s`},beads);
+  }
+
+  function render(){
+    const steps=SERVICES[mode];
+    list.innerHTML=steps.map((s,i)=>`<li class="svc-step" data-i="${i}"><button type="button"><span class="n">${i+1}</span><h3>${s.title}</h3></button><div class="d">${s.desc}</div><span class="bar"></span></li>`).join("");
+    dots.innerHTML=steps.map(()=>"<span></span>").join("");
+    list.querySelectorAll(".svc-step").forEach(li=>li.querySelector("button").onclick=()=>go(+li.dataset.i,true));
+  }
+  function go(i,user){
+    const steps=SERVICES[mode]; idx=i; const s=steps[i];
+    stage.querySelectorAll(".fx").forEach(f=>{
+      const on=f.dataset.fx===s.fx; f.classList.toggle("on",on);
+      f.getAnimations({subtree:true}).forEach(a=>{ if(on){a.currentTime=0;a.play()} else a.pause() });
+    });
+    list.querySelectorAll(".svc-step").forEach((li,j)=>{li.classList.toggle("active",j===i);li.style.setProperty("--dur",(s.dur||STEP_MS)+"ms")});
+    const a=list.querySelector(".svc-step.active .bar"); if(a){a.style.animation="none";void a.offsetWidth;a.style.animation=""}
+    [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));
+    titleEl.textContent=s.title; titleEl.classList.remove("swap"); void titleEl.offsetWidth; titleEl.classList.add("swap");
+    countEl.textContent=String(i+1).padStart(2,"0")+" / "+String(steps.length).padStart(2,"0");
+    schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    const act=list.querySelector(".svc-step.active");
+    if(!visible){act&&act.classList.add("paused");return}
+    act&&act.classList.remove("paused");
+    const s=SERVICES[mode][idx];
+    timer=setTimeout(()=>{
+      if(idx<SERVICES[mode].length-1) go(idx+1);
+      else setMode(mode==="interior"?"exterior":"interior");
+    }, s.dur||STEP_MS);
+  }
+  function setMode(m){
+    mode=m;
+    stage.classList.toggle("interior",m==="interior"); stage.classList.toggle("exterior",m==="exterior");
+    modeTabs.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));
+    moveModePill();
+    car.classList.remove("drive"); void car.getBoundingClientRect(); car.classList.add("drive");
+    render(); go(0);
+  }
+  function moveModePill(){const a=modeTabs.querySelector("button.active");modePill.style.left=a.offsetLeft+"px";modePill.style.width=a.offsetWidth+"px"}
+  modeTabs.querySelectorAll("button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  addEventListener("resize",moveModePill); document.fonts&&document.fonts.ready.then(moveModePill); setTimeout(moveModePill,60);
+  new IntersectionObserver(es=>es.forEach(e=>{
+    const was=visible; visible=e.isIntersecting;
+    if(visible&&!was) go(idx); else if(!visible) schedule();
+  }),{threshold:.35}).observe(stage);
+  render(); go(0);
+})();
 
 // Replay the logo animation on hover / tap of the hero card
 const heroCard=document.querySelector(".logo-card"), heroLogo=heroCard.querySelector(".mv");
